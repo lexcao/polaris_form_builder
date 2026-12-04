@@ -129,14 +129,14 @@
     {
       "name": "Main example",
       "description": "",
-      "html_code": "<s-date-field defaultView=\"2025-09\" defaultValue=\"2025-09-01\"></s-date-field>",
-      "erb_code": "<%= form.date_field :field, defaultview: \"2025-09\", defaultvalue: \"2025-09-01\" %>"
+      "html_code": "<s-date-field view=\"2025-09\" value=\"2025-09-01\"></s-date-field>",
+      "erb_code": "<%= form.date_field :field, view: \"2025-09\", value: \"2025-09-01\" %>"
     },
     {
       "name": "Add a basic date field",
       "description": "Add a date field to let merchants select a date using a built-in calendar picker. This example shows a basic date field with a default view and pre-selected value.",
-      "html_code": "<s-date-field defaultView=\"2025-09\" defaultValue=\"2025-09-01\"></s-date-field>",
-      "erb_code": "<%= form.date_field :field, defaultview: \"2025-09\", defaultvalue: \"2025-09-01\" %>"
+      "html_code": "<s-date-field view=\"2025-09\" value=\"2025-09-01\"></s-date-field>",
+      "erb_code": "<%= form.date_field :field, view: \"2025-09\", value: \"2025-09-01\" %>"
     },
     {
       "name": "Collect a date with a label and placeholder",

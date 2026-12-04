@@ -153,8 +153,8 @@
     {
       "name": "Add an accessory to a text field",
       "description": "Place an interactive element like an icon or button inside a text field using the accessory slot. This example shows a text field with an info icon that triggers a tooltip.",
-      "html_code": "<s-tooltip id=\"info-tooltip\">This is info tooltip</s-tooltip>\n<s-text-field label=\"Discount code\" />",
-      "erb_code": "<s-tooltip id=\"info-tooltip\">This is info tooltip</s-tooltip>\n<%= form.text_field :discount_code, label: \"Discount code\" %>"
+      "html_code": "<s-tooltip id=\"info-tooltip\">This is info tooltip</s-tooltip>\n<s-text-field label=\"Discount code\">\n  <s-button\n    slot=\"accessory\"\n    variant=\"tertiary\"\n    icon=\"info\"\n    interestFor=\"info-tooltip\"\n    accessibilityLabel=\"More information\"\n  ></s-button>\n</s-text-field>",
+      "erb_code": "<s-tooltip id=\"info-tooltip\">This is info tooltip</s-tooltip>\n<%= form.text_field :discount_code, label: \"Discount code\" do %>\n  <s-button slot=\"accessory\" variant=\"tertiary\" icon=\"info\" interestfor=\"info-tooltip\" accessibilitylabel=\"More information\"></s-button>\n<% end %>"
     },
     {
       "name": "Disable or make a text field read-only",
