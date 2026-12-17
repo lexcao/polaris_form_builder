@@ -136,15 +136,15 @@ class ComponentsPreviewTest < ActionDispatch::IntegrationTest
   end
 
   test "preview stores date field and re-renders" do
-    post preview_component_url("datefield"), params: { preview: { field: "2025-09-01" } }
+    post preview_component_url("datefield"), params: { preview: { field: "2026-09-01" } }
     assert_response :redirect
 
     follow_redirect!
     assert_response :success
 
-    assert_select "s-date-field[value=?]", "2025-09-01"
+    assert_select "s-date-field[value=?]", "2026-09-01"
     assert_select "h3", "Result"
-    assert_includes response.body, "&quot;field&quot;: &quot;2025-09-01&quot;"
+    assert_includes response.body, "&quot;field&quot;: &quot;2026-09-01&quot;"
   end
 
   test "preview stores color picker and re-renders" do
@@ -179,7 +179,7 @@ class ComponentsPreviewTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     # Main example has a fixed value in the ERB options, so it should not be overridden.
-    assert_select "s-date-picker[type=?][view=?][value=?]", "range", "2025-05", "2025-05-28--2025-05-31"
+    assert_select "s-date-picker[type=?][view=?][value=?]", "range", "2026-05", "2026-05-28--2026-05-31"
     assert_select "h3", "Result"
     assert_includes response.body, "&quot;field&quot;: &quot;2025-06-01--2025-06-03&quot;"
   end
